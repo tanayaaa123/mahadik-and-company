@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour tokens. A section opts into a theme with data-th="dark" | "gray" (default is light). */
+:root {
+  --paper: 247 245 238;   /* ivory */
+  --ink: 28 42 35;        /* navy */
+  --mute: 96 100 90;
+  --soft: 238 234 223;
+  --line: 28 42 35;
+  --accent: 138 104 52;   /* muted gold */
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+}
+[data-th='dark'] { --paper: 24 48 38; --ink: 247 245 238; --mute: 176 188 178; --soft: 37 63 52; --line: 247 245 238; --accent: 210 178 122; }
+[data-th='gray'] { --paper: 237 232 220; --ink: 28 42 35; --mute: 96 100 90; --soft: 250 248 243; --line: 28 42 35; }
+[data-th='tint'] { --paper: 232 235 226; --ink: 28 42 35; --mute: 96 100 90; --soft: 250 249 244; --line: 28 42 35; }
+
+/* Hover or focus flips a card to the opposite theme. */
+.inv:hover, .inv:focus-visible { --paper: 24 48 38; --ink: 247 245 238; --mute: 176 188 178; --line: 247 245 238; --accent: 210 178 122; }
+/* A ticked roadmap question becomes a white card. */
+.q[data-on='true'] { --paper: 255 253 249; --ink: 28 42 35; --mute: 96 100 90; --line: 28 42 35; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body {
+  margin: 0;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: rgb(var(--paper)); z-index: 60; }
+::selection { background: rgb(var(--accent) / 0.25); }
+:focus-visible { outline: 2px solid rgb(var(--ink)); outline-offset: 3px; }
+.font-serif { font-weight: 500; }
+.font-display { font-weight: 400; letter-spacing: -.015em !important; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
